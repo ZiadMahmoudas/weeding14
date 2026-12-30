@@ -1705,15 +1705,7 @@
       <h2 class="sec-title">مكان الحفل</h2>
       <span class="orn-line" aria-hidden="true"></span>
     </div>
-    <p class="loc-venue reveal reveal-delay-1">قاعات حفلات دار جاردينيا</p>
-    <p class="loc-address reveal reveal-delay-1">الإسكندرية</p>
-    <a class="loc-btn reveal reveal-delay-2" href="https://share.google/KPpMuLNULtrxJHlVw" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 22s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="12" cy="10" r="2.6" fill="currentColor"/>
-      </svg>
-      <span>افتح الموقع على الخريطة</span>
-    </a>
+    <p class="loc-venue reveal reveal-delay-1">بيت العروسة</p>
   </section>
 
   <!-- 5. OUR STORY -->
@@ -2254,20 +2246,13 @@
     }
 
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    if (scrollDir === 1) {
-      scrollPos = Math.min(maxScroll, scrollPos + SCROLL_DOWN_SPEED * dt);
-      window.scrollTo({ top: scrollPos, behavior: 'instant' });
-      if (scrollPos >= maxScroll - 2) {
-        scrollDir = -1;
-        scrollPauseUntil = ts + 1400; // Gentle pause at thank-you card before gliding up
-      }
-    } else {
-      scrollPos = Math.max(0, scrollPos - SCROLL_UP_SPEED * dt);
-      window.scrollTo({ top: scrollPos, behavior: 'instant' });
-      if (scrollPos <= 2) {
-        scrollDir = 1;
-        scrollPauseUntil = ts + 1100; // Gentle pause at the top hero before gliding down again
-      }
+    scrollPos = Math.min(maxScroll, scrollPos + SCROLL_DOWN_SPEED * dt);
+    window.scrollTo({ top: scrollPos, behavior: 'instant' });
+    if (scrollPos >= maxScroll - 2) {
+      scrollPos = 0;
+      scrollDir = 1;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      scrollPauseUntil = ts + 900; // Brief pause at the top before scrolling down again from the start
     }
     scrollRafId = requestAnimationFrame(autoScrollTick);
   }
