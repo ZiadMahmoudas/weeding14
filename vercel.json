@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/e-ahmed-shorouk", "destination": "/index.html" },
+    { "source": "/e-ahmed-shorouk/", "destination": "/index.html" }
+  ]
+}
